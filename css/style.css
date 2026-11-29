@@ -1,0 +1,734 @@
+:root {
+  --bg: #FFFBF5;      /* ページの背景 */
+  --sub: #F5EADB;     /* セクションの背景 */
+  --text: #3A2E26;    /* 文字 */
+  --muted: #7A6A5D;   /* 説明の文字 */
+  --main: #C8743A;    /* メインの色 */
+  --main-dark: #A85E2A; /* ボタンの影 */
+  --accent: #E9B44C;  /* アクセント */
+  --line: #E6D6C2;    /* 線 */
+}
+
+/* メニューから移動するときになめらかに動かす／見出しがヘッダーに隠れないようにする */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* ヘッダーの高さ */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+/* ---------- 共通のリセット ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 中身の幅 ---------- */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  background: var(--main);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 18px 48px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--main-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* マウスを乗せたら、少し沈んで影が小さくなる */
+.btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--main-dark);
+}
+
+/* ---------- ふわっと表示 ---------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fade-in.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- セクション共通 ---------- */
+.section {
+  padding: 100px 0;
+}
+
+.section-sub {
+  background: var(--sub);
+}
+
+.section-en {
+  margin: 0 0 8px;
+  color: var(--main);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 56px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- ヘッダー ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 32px;
+  background: var(--bg);
+  transition: box-shadow 0.3s;
+}
+
+/* スクロールしたときの影（JavaScriptで付け外し） */
+.header.is-scrolled {
+  box-shadow: 0 2px 12px rgba(58, 46, 38, 0.12);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.header-logo img {
+  width: 36px;
+  height: 36px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-nav ul {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-nav ul a:hover {
+  color: var(--main);
+}
+
+.header-btn {
+  background: var(--main);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--main-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.header-btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--main-dark);
+}
+
+/* 三本線のボタン（PCでは隠す） */
+.header-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header-menu-btn span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* 開いているときは「×」の形にする */
+.header-menu-btn.is-open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.header-menu-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.header-menu-btn.is-open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ---------- メインビジュアル ---------- */
+.hero {
+  padding: 64px 0 100px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-text {
+  grid-column: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 14px;
+  background: var(--accent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hero-title span {
+  color: var(--main);
+}
+
+.hero-lead {
+  margin: 0 0 40px;
+  color: var(--muted);
+}
+
+.hero-image {
+  grid-column: 2;
+  width: 100%;
+}
+
+/* ---------- 悩み ---------- */
+.worry-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.worry-card {
+  padding: 28px 20px;
+  background: #fff;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* カードの上の黄色い点 */
+.worry-card::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0 auto 12px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.worry-message {
+  margin: 48px 0 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.worry-message span {
+  color: var(--main);
+}
+
+/* ---------- 特長 ---------- */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: var(--sub);
+  border-radius: 50%;
+}
+
+.feature-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.feature-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.feature-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- 届くパンの一例 ---------- */
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.item-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.item-image {
+  background: var(--bg);
+}
+
+.item-image img {
+  width: 100%;
+}
+
+.item-body {
+  padding: 20px 24px 28px;
+}
+
+.item-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.item-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 料金 ---------- */
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding: 28px 36px;
+  background: var(--bg);
+  border: 2px solid var(--main);
+  border-radius: 16px;
+}
+
+.price-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.price-note {
+  margin: 0;
+  font-size: 14px;
+}
+
+.price-amount {
+  margin: 0;
+  color: var(--main);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.price-amount span {
+  margin-left: 8px;
+  color: var(--text);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+}
+
+/* ---------- お客様の声 ---------- */
+.voice-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.voice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.voice-image {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.voice-text {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.voice-name {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- お届けまでの流れ ---------- */
+.flow-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-card {
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.flow-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 16px;
+  background: var(--main);
+  border-radius: 50%;
+  color: #fff;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.flow-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.flow-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- よくある質問 ---------- */
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* もともと付いている三角のマークを消す（Safari用） */
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+/* 右側の「＋」 */
+.faq-question::after {
+  content: "+";
+  color: var(--main);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* 開いているときは「−」にする */
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 8px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 申し込みの案内 ---------- */
+.cta {
+  background: var(--main);
+  color: #fff;
+  text-align: center;
+}
+
+.cta-title {
+  margin: 0 0 12px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cta-text {
+  margin: 0 0 40px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 白いボタン */
+.btn-white {
+  background: #fff;
+  color: var(--main);
+}
+
+/* ---------- フッター ---------- */
+.footer {
+  padding: 32px 20px;
+  background: var(--text);
+  color: #fff;
+  text-align: center;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- スマホ（767px以下） ---------- */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 64px; /* スマホのヘッダーの高さ */
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .header {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  /* スマホのメニュー：ヘッダーの下に開くパネル */
+  .header-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 20px 32px;
+    background: var(--sub);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 8px 16px rgba(58, 46, 38, 0.12);
+  }
+
+  .header-nav.is-open {
+    display: flex;
+  }
+
+  .header-nav ul {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .header-nav ul a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-btn {
+    font-size: 16px;
+    padding: 12px 48px;
+  }
+
+  .header-menu-btn {
+    display: flex;
+  }
+
+    .pc-only {
+    display: none;
+  }
+
+  .btn {
+    font-size: 16px;
+    padding: 16px 40px;
+  }
+
+  .hero {
+    padding: 24px 0 64px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .hero-text,
+  .hero-image {
+    grid-column: 1;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-image {
+    width: 80%;
+    max-width: 320px;
+  }
+
+    .section {
+    padding: 64px 0;
+  }
+
+  .section-title {
+    margin-bottom: 40px;
+    font-size: 24px;
+  }
+
+  .worry-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .worry-message {
+    margin-top: 32px;
+    font-size: 18px;
+  }
+
+    .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+    .item-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .price {
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .price-amount {
+    font-size: 32px;
+  }
+
+    .voice-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .voice-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+    .flow-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+    .cta-title {
+    font-size: 24px;
+  }
+}
